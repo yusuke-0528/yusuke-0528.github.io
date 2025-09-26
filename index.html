@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ポートフォリオ | yusuke-0528</title>
+
+  <!-- アイコン -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- カラーテーマ & スタイル -->
+  <style>
+    :root{
+      --bg:#f7f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --sub:#6b7280;
+      --accent:#4B2E83;      /* 同志社大学カラー（紫） */
+      --accent-weak:#d6c6eb; /* 薄い紫 */
+      --radius:14px;
+      --shadow:0 6px 20px rgba(0,0,0,.08);
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:var(--bg);color:var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans JP", sans-serif;
+      line-height:1.7;
+    }
+
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(180%) blur(6px);
+      background:rgba(247,247,251,.9);
+      border-bottom:2px solid var(--accent-weak);
+    }
+    .wrap{max-width:var(--max);margin:auto;padding:16px 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand i{color:var(--accent)}
+    .brand h1{font-size:1.05rem;margin:0;color:var(--accent)}
+
+    main{max-width:var(--max);margin:22px auto;padding:0 20px}
+    .grid{
+      display:grid;gap:22px;
+      grid-template-columns: 2.0fr 2fr 1.1fr;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    /* 左（写真） */
+    .profile-img{
+      width:100%;height:auto;border-radius:12px;display:block;
+      object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,.2);
+    }
+    .caption{color:var(--sub);font-size:.9rem;margin-top:8px}
+
+    /* 中央（本文） */
+    .name{
+      font-size:2rem;margin:6px 0 4px 0;
+      border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:6px;
+      color:var(--accent);
+    }
+    .meta{color:var(--sub);margin:4px 0 16px}
+    .about p{margin:.2rem 0 1rem}
+    .info{
+      display:grid;grid-template-columns:7em 1fr;gap:.4rem 1rem;
+      margin: 10px 0 0;
+    }
+    .info dt{color:var(--sub)}
+    .info a{color:var(--accent);text-decoration:none;font-weight:600}
+    .info a:hover{text-decoration:underline}
+
+    /* 右（スキル・作品） */
+    .section-title{
+      font-size:1.05rem;margin:.2rem 0 .6rem;color:var(--accent)
+    }
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .skill-list li{
+      background:var(--accent-weak);
+      border-radius:10px;padding:.35rem .55rem;color:var(--text);
+      font-weight:500;
+    }
+    .works{display:grid;grid-template-columns:1fr;gap:12px}
+    .work{
+      display:block;border:1px solid var(--accent-weak);border-radius:10px;overflow:hidden;background:#fff;
+      text-decoration:none;color:inherit;transition:transform .08s ease, box-shadow .2s ease;
+    }
+    .work:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .work img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+    .work figcaption{padding:10px 12px;font-size:.95rem}
+
+    /* 連絡先ボタン */
+    .link-btn,
+    .link-btn:link,
+    .link-btn:visited,
+    .link-btn:hover,
+    .link-btn:active {
+      display:inline-flex;align-items:center;gap:.5rem;
+      background:var(--accent);
+      color:#fff !important;      /* 白文字を強制 */
+      text-decoration:none;
+      padding:.55rem .9rem;
+      border-radius:10px;
+      font-weight:600;
+    }
+    .link-btn:hover{background:#371f60}
+    .link-btn i{color:#fff !important;}
+
+    /* フッター */
+    footer{max-width:var(--max);margin:26px auto 40px;padding:0 20px;color:var(--sub);font-size:.9rem}
+
+    /* レスポンシブ */
+    @media (max-width: 980px){
+      .grid{grid-template-columns: 1fr 1fr}
+      .hide-sm{display:none}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns: 1fr}
+      .name{font-size:1.7rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- ヘッダー -->
+  <header>
+    <div class="wrap brand" role="navigation" aria-label="Site header">
+      <i class="fa-solid fa-basketball-ball" aria-hidden="true"></i>
+      <h1>Portfolio of Yusuke Kito</h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- 左：写真 -->
+      <aside class="card hide-sm" aria-label="Profile photo">
+        <figure>
+          <img class="profile-img" src="自分宣材.jpg" alt="鬼頭佑輔のプロフィール写真" loading="lazy">
+          <figcaption class="caption">Basketball lover / NBA: Denver Nuggets</figcaption>
+        </figure>
+      </aside>
+
+      <!-- 中央：自己紹介 -->
+      <section class="card about" aria-labelledby="about-title">
+        <h2 id="about-title" class="name">鬼頭 佑輔</h2>
+        <p class="meta">同志社大学 生命医科学部 医情報学科・三回生</p>
+
+        <p>
+          高校時にヘルニアを経験したことをきっかけに<strong>人体</strong>への関心が高まり、
+          大学では<strong>人体 × 情報</strong>の視点で学修を進めています。授業で初めて
+          プログラミングに触れて以降、<strong>C# / Ruby / Web</strong>を中心に自主学習・制作を継続中です。
+        </p>
+
+        <h3 class="section-title">基本情報</h3>
+        <dl class="info">
+          <dt>所属</dt>
+          <dd>
+            <a href="https://www.doshisha.ac.jp/information/index.html" target="_blank" rel="noopener">
+              同志社大学 生命医科学部 医情報学科
+            </a>（B3）
+          </dd>
+          <dt>関心</dt><dd>医療情報、データ活用、Webフロント</dd>
+          <dt>趣味</dt><dd>NBA観戦（<strong>デンバー・ナゲッツ</strong>）／バスケットボール</dd>
+          <dt>連絡先</dt>
+          <dd>
+            <a class="link-btn" href="mailto:k.yusk.20040528@mail.com" aria-label="メールで連絡">
+              <i class="fa-solid fa-envelope"></i> k.yusk.20040528@mail.com
+            </a>
+          </dd>
+        </dl>
+      </section>
+
+      <!-- 右：スキル & 作品 -->
+      <aside class="card" aria-label="Skills and works">
+        <h3 class="section-title">スキル</h3>
+        <ul class="skill-list" aria-label="skills">
+          <li><i class="fa-solid fa-code"></i> C#</li>
+          <li><i class="fa-solid fa-gem"></i> Ruby</li>
+          <li><i class="fa-brands fa-html5"></i> HTML</li>
+          <li><i class="fa-brands fa-github"></i> Git / GitHub</li>
+          <li><i class="fa-solid fa-microchip"></i> 医療情報学</li>
+        </ul>
+
+        <h3 class="section-title">作品</h3>
+        <div class="works">
+          <a class="work" href="https://github.com/yusuke-0528" target="_blank" rel="noopener">
+            <figure style="margin:0">
+              <img src="フリー.jpg" alt="GitHubリポジトリのサムネイル" loading="lazy">
+              <figcaption><strong>GitHub Profile</strong> — 課題・学習コードなど</figcaption>
+            </figure>
+          </a>
+          <figure class="work">
+            <img src="オシロ.jpg" alt="学内課題Web化のスクリーンショット" loading="lazy">
+            <figcaption>学内課題</figcaption>
+          </figure>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Yusuke Kito. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
